@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<style>
+#container {
+  width: 400px;
+  height: 400px;
+  position: relative;
+  background: yellow;
+}
+
+#animate {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  background-color: red;
+  top: 0px;
+  left: 0px;
+}
+</style>
+
+<body>
+
+<!-- Start, Pause, and Reset buttons -->
+<p>
+  <button onclick="myMove()">Start</button>
+  <button onclick="pauseAnimation()">Pause</button>
+  <button onclick="resetAnimation()">Reset</button>
+</p>
+
+<!-- Speed control -->
+<p>
+  <label for="speed">Speed:</label>
+  <input type="range" id="speed" min="1" max="10" value="3">
+</p>
+
+<div id="container">
+  <div id="animate"></div>
+</div>
+
+<script>
+let id = null;
+const elem = document.getElementById("animate");
+
+// Starting position
+let x = 0;
+let y = 0;
+
+// Movement direction
+let dx = 1;
+let dy = 0.7;
+
+// Start the animation
+function myMove() {
+  if (id === null) {
+    id = requestAnimationFrame(frame);
+  }
+}
+
+// Move the square
+function frame() {
+  let speed = Number(document.getElementById("speed").value);
+
+  x = x + dx * speed;
+  y = y + dy * speed;
+
+  // Bounce off the left and right edges
+  if (x >= 350 || x <= 0) {
+    dx = -dx;
+    x = Math.max(0, Math.min(350, x));
+    changeColor();
+  }
+
+  // Bounce off the top and bottom edges
+  if (y >= 350 || y <= 0) {
+    dy = -dy;
+    y = Math.max(0, Math.min(350, y));
+    changeColor();
+  }
+
+  // Update the square's position
+  elem.style.left = x + "px";
+  elem.style.top = y + "px";
+
+  // Continue the animation
+  id = requestAnimationFrame(frame);
+}
+
+// Change color when the square hits an edge
+function changeColor() {
+  const colors = ["red", "blue", "green", "purple", "orange"];
+  let random = Math.floor(Math.random() * colors.length);
+  elem.style.backgroundColor = colors[random];
+}
+
+// Pause the animation
+function pauseAnimation() {
+  cancelAnimationFrame(id);
+  id = null;
+}
+
+// Reset the animation
+function resetAnimation() {
+  pauseAnimation();
+
+  x = 0;
+  y = 0;
+  dx = 1;
+  dy = 0.7;
+
+  elem.style.left = "0px";
+  elem.style.top = "0px";
+  elem.style.backgroundColor = "red";
+
+  document.getElementById("speed").value = 3;
+}
+</script>
+
+</body>
+</html>
